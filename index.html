@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>卒業制作展 機材・備品 比較ボード</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>卒業制作展 機材・備品 比較ボード</h1>
+<p class="sub">項目を追加し、サイトごとの値段を登録すると、最安値とサイト別の合計が自動で比較されます。データはこのブラウザに保存されます。メンバーへの受け渡しは、下の「データを書き出し(JSON)」と「読み込み」で行います。</p>
+
+<div class="card">
+  <div class="row">
+    <label style="flex:2 1 180px">項目名<input id="n-name" placeholder="例: 展示台 / プロジェクター"></label>
+    
+    <label style="flex:0 1 110px">区分<select id="n-g"><option value="E">設営用品</option><option value="G">グッズ</option></select></label>
+    <label style="flex:0 1 90px">幅 W(mm)<input id="n-w" type="number" min="0" inputmode="numeric"></label>
+    <label style="flex:0 1 90px">奥行 D(mm)<input id="n-d" type="number" min="0" inputmode="numeric"></label>
+    <label style="flex:0 1 90px">高さ H(mm)<input id="n-h" type="number" min="0" inputmode="numeric"></label>
+    <label style="flex:0 1 80px">必要数<input id="n-qty" type="number" min="1" value="1"></label>
+    <button id="n-add">項目を追加</button>
+  </div>
+</div>
+
+<div class="row tabs" style="margin-top:16px"><button id="g0">すべて</button><button id="g1" class="ghost">グッズ</button><button id="g2" class="ghost">設営用品</button></div>
+<div class="row tabs" style="margin-top:10px;margin-bottom:8px"><button id="tA">プランA: 学校備品を使わない</button><button id="tB" class="ghost">プランB: 学校備品を使う</button></div>
+<div class="card"><div id="grand"></div><div class="meta" style="margin-top:8px">レンタルは「1日あたりの価格 × 3日間 × 個数」で計算します。</div></div>
+
+<h2>サイト別 比較表</h2>
+<div class="card scroll" id="matrix"></div>
+
+<h2>項目ごとの詳細</h2>
+<div id="items"></div>
+
+<div class="tools">
+  <button class="ghost" id="exp">データを書き出し(JSON)</button>
+  <button class="ghost" id="imp">読み込み</button>
+  <button class="ghost" id="clr">すべて削除</button>
+</div>
+<div class="card" id="io" style="display:none;margin-top:10px">
+  <textarea id="io-t" rows="6" style="width:100%;font:inherit;font-size:.8rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
+  <div class="row" style="margin-top:8px"><button id="io-go">この内容で読み込む</button><span class="meta" id="io-m"></span></div>
+</div>
+</main>
+<div id="modal"><div class="box"><p id="m-msg"></p><div class="btns"><button class="ghost" id="m-no" style="padding:9px 14px;font-size:.88rem">キャンセル</button><button id="m-ok">削除する</button></div></div></div>
+<div id="toast"><span id="t-msg"></span><button id="t-undo">元に戻す</button></div>
+<script src="script.js"></script>
+</body>
+</html>
